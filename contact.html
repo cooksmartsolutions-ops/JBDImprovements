@@ -263,6 +263,13 @@
 
       if (!res.ok) throw new Error("Server error");
 
+      // Trigger instant push notification to JBD Leads PWA
+      fetch("https://admin.jbdimprovements.com/api/leads/notify", {
+        method: "POST",
+        mode: "cors",
+        keepalive: true,
+      }).catch(() => {});
+
       // Show success
       form.style.display = "none";
       document.getElementById("successMsg").style.display = "block";
