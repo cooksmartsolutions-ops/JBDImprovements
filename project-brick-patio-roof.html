@@ -10,13 +10,24 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A patio roof extension on a single-story brick home — expanding the existing small covered area into a full-width roofed patio. Shown from the original back..." />
+  <link rel="canonical" href="https://www.jbdimprovements.com/project-brick-patio-roof.html" />
+  <link rel="icon" type="image/webp" href="brand_assets/JBDLogo.webp" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="JBD Improvements LLC" />
+  <meta property="og:title" content="Brick House Patio Roof — JBD Improvements LLC | DFW Texas" />
+  <meta property="og:description" content="A patio roof extension on a single-story brick home — expanding the existing small covered area into a full-width roofed patio. Shown from the original back..." />
+  <meta property="og:url" content="https://www.jbdimprovements.com/project-brick-patio-roof.html" />
+  <meta property="og:image" content="https://www.jbdimprovements.com/Pictures/Facebook/JBD_Photos/jbd_102.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <title>Brick House Patio Roof — JBD Improvements LLC | DFW Texas</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
 <div id="nav-placeholder"></div>
+
+<main id="main-content">
 
 <!-- HERO -->
 <div class="project-detail-hero">
@@ -43,7 +54,7 @@
 <!-- GALLERY -->
 <div class="project-gallery-grid">
   <div class="project-gallery-item featured reveal">
-    <img src="Pictures/Facebook/JBD_Photos/jbd_102.jpg" alt="Framing — rafters and electrical rough-in" />
+    <img loading="lazy" decoding="async" src="Pictures/Facebook/JBD_Photos/jbd_102.jpg" alt="Framing — rafters and electrical rough-in" />
   </div>
   <div class="project-gallery-item reveal" style="transition-delay:0.05s">
     <img src="Pictures/Facebook/JBD_Photos/jbd_101.jpg" alt="Before — existing small covered patio on brick house" />
@@ -61,16 +72,17 @@
   </div>
 </section>
 
+</main>
 <div id="footer-placeholder"></div>
 
 <!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose">&times;</button>
-  <button class="lightbox-nav lightbox-prev" id="lightboxPrev">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project photo viewer">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">&times;</button>
+  <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">
     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
   </button>
   <img id="lightboxImg" src="" alt="" />
-  <button class="lightbox-nav lightbox-next" id="lightboxNext">
+  <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">
     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
   </button>
   <div class="lightbox-counter" id="lightboxCounter"></div>
@@ -95,7 +107,7 @@
   const srcs = Array.from(items).map(i => i.querySelector('img').src);
   function openLightbox(idx) { current = idx; lbImg.src = srcs[current]; lbCounter.textContent = (current+1)+' / '+srcs.length; lb.classList.add('active'); document.body.style.overflow = 'hidden'; }
   function closeLightbox() { lb.classList.remove('active'); document.body.style.overflow = ''; }
-  items.forEach((item, i) => item.addEventListener('click', () => openLightbox(i)));
+  items.forEach((item, i) => { item.setAttribute('tabindex', '0'); item.setAttribute('role', 'button'); item.addEventListener('click', () => openLightbox(i)); item.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i); } }); });
   document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
   document.getElementById('lightboxPrev').addEventListener('click', () => { current = (current-1+srcs.length)%srcs.length; lbImg.src = srcs[current]; lbCounter.textContent = (current+1)+' / '+srcs.length; });
   document.getElementById('lightboxNext').addEventListener('click', () => { current = (current+1)%srcs.length; lbImg.src = srcs[current]; lbCounter.textContent = (current+1)+' / '+srcs.length; });

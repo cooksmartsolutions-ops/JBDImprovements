@@ -1,6 +1,8 @@
 // ── Shared animations for all inner pages ──
 
 function initPageAnimations() {
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return;
 
   // ── CURSOR GLOW ──
   const glow = document.createElement('div');
@@ -48,9 +50,10 @@ function initPageAnimations() {
   const heroH1 = document.querySelector('.page-hero-h1');
   if (heroH1) {
     const text = heroH1.textContent.trim();
+    heroH1.setAttribute('aria-label', text);
     heroH1.style.opacity = '1';
     heroH1.innerHTML = text.split(' ').map((word, i) =>
-      `<span style="display:inline-block;opacity:0;transform:translateY(28px);transition:opacity 0.6s cubic-bezier(0.25,1,0.5,1) ${0.1 + i * 0.1}s,transform 0.6s cubic-bezier(0.25,1,0.5,1) ${0.1 + i * 0.1}s">${word}&nbsp;</span>`
+      `<span aria-hidden="true" style="display:inline-block;opacity:0;transform:translateY(28px);transition:opacity 0.6s cubic-bezier(0.25,1,0.5,1) ${0.1 + i * 0.1}s,transform 0.6s cubic-bezier(0.25,1,0.5,1) ${0.1 + i * 0.1}s">${word}&nbsp;</span>`
     ).join('');
     window.addEventListener('load', () => {
       heroH1.querySelectorAll('span').forEach(s => {

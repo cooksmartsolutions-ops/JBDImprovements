@@ -10,13 +10,24 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A complete backyard transformation — the old lean-to pergola was torn out and replaced with a large stained cedar gable patio cover featuring a dark-stained..." />
+  <link rel="canonical" href="https://www.jbdimprovements.com/project-gable-fire-pit-pavilion.html" />
+  <link rel="icon" type="image/webp" href="brand_assets/JBDLogo.webp" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="JBD Improvements LLC" />
+  <meta property="og:title" content="Gable Pavilion with Stone Fire Pit — JBD Improvements LLC | DFW Texas" />
+  <meta property="og:description" content="A complete backyard transformation — the old lean-to pergola was torn out and replaced with a large stained cedar gable patio cover featuring a dark-stained..." />
+  <meta property="og:url" content="https://www.jbdimprovements.com/project-gable-fire-pit-pavilion.html" />
+  <meta property="og:image" content="https://www.jbdimprovements.com/Pictures/New%20project/686479371_27437544535838568_2099318031937849613_n.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <title>Gable Pavilion with Stone Fire Pit — JBD Improvements LLC | DFW Texas</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
 <div id="nav-placeholder"></div>
+
+<main id="main-content">
 
 <!-- HERO -->
 <div class="project-detail-hero">
@@ -45,7 +56,7 @@
 <!-- GALLERY -->
 <div class="project-gallery-grid">
   <div class="project-gallery-item featured reveal">
-    <img src="Pictures/New project/686479371_27437544535838568_2099318031937849613_n.jpg" alt="Wide angle exterior — stained gable pavilion with stone fire pit and rounded patio" />
+    <img loading="lazy" decoding="async" src="Pictures/New project/686479371_27437544535838568_2099318031937849613_n.jpg" alt="Wide angle exterior — stained gable pavilion with stone fire pit and rounded patio" />
   </div>
   <div class="project-gallery-item reveal" style="transition-delay:0.05s">
     <img src="Pictures/New project/689021783_27437546759171679_5261955702890268199_n.jpg" alt="Exterior view of stained gable cover and horizontal slat privacy screen" />
@@ -90,16 +101,17 @@
   </div>
 </section>
 
+</main>
 <div id="footer-placeholder"></div>
 
 <!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose">&times;</button>
-  <button class="lightbox-nav lightbox-prev" id="lightboxPrev">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project photo viewer">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">&times;</button>
+  <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">
     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
   </button>
   <img id="lightboxImg" src="" alt="" />
-  <button class="lightbox-nav lightbox-next" id="lightboxNext">
+  <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">
     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
   </button>
   <div class="lightbox-counter" id="lightboxCounter"></div>
@@ -135,7 +147,7 @@
     lb.classList.remove('active');
     document.body.style.overflow = '';
   }
-  items.forEach((item, i) => item.addEventListener('click', () => openLightbox(i)));
+  items.forEach((item, i) => { item.setAttribute('tabindex', '0'); item.setAttribute('role', 'button'); item.addEventListener('click', () => openLightbox(i)); item.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i); } }); });
   document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
   document.getElementById('lightboxPrev').addEventListener('click', () => {
     current = (current - 1 + srcs.length) % srcs.length;

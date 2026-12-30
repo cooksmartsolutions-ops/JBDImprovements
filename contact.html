@@ -11,19 +11,29 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Request a free, no-obligation outdoor living or home renovation estimate from JBD Improvements LLC in Dallas–Fort Worth, TX. Call (817) 357-6614." />
+  <link rel="canonical" href="https://www.jbdimprovements.com/contact.html" />
+  <link rel="icon" type="image/webp" href="brand_assets/JBDLogo.webp" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JBD Improvements LLC" />
+  <meta property="og:title" content="Contact Us &amp; Free Estimate — JBD Improvements LLC | DFW Texas" />
+  <meta property="og:description" content="Schedule a free estimate for patio covers, pergolas, outdoor kitchens, fireplaces, stamped concrete, and remodeling across DFW." />
+  <meta property="og:url" content="https://www.jbdimprovements.com/contact.html" />
+  <meta property="og:image" content="https://www.jbdimprovements.com/Pictures/CAD8D03E-E45F-45B4-AB09-83AE3EA27FD7.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
   <title>Contact Us — JBD Improvements LLC | DFW Texas</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
 <div id="nav-placeholder"></div>
 
+<main id="main-content">
 <!-- PAGE HERO -->
 <div class="page-hero">
   <div class="page-hero-content">
     <div class="page-hero-breadcrumb">
-      <a href="index.html">Home</a> <span>/</span> Contact
+      <a href="index.html">Home</a> <span aria-hidden="true">/</span> Contact
     </div>
     <h1 class="page-hero-h1">Get in Touch</h1>
     <p class="page-hero-sub">Ready to start your project? We offer free estimates with no obligation. We'll be in touch within 1 business day.</p>
@@ -96,30 +106,31 @@
         <p style="font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.6;">Fill out the form below and we'll reach out to schedule your free estimate.</p>
         <form onsubmit="handleSubmit(event)">
           <!-- Honeypot — hidden from humans, bots fill it in -->
-          <div style="display:none;" aria-hidden="true">
+          <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+            <label for="website">Website</label>
             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">First Name *</label>
-              <input class="field" type="text" placeholder="John" required />
+              <label class="form-label" for="firstName">First Name *</label>
+              <input class="field" id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="John" required />
             </div>
             <div class="form-group">
-              <label class="form-label">Last Name *</label>
-              <input class="field" type="text" placeholder="Smith" required />
+              <label class="form-label" for="lastName">Last Name *</label>
+              <input class="field" id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Smith" required />
             </div>
           </div>
           <div class="form-group">
-            <label class="form-label">Phone *</label>
-            <input class="field" type="tel" placeholder="(817) 555-0000" required />
+            <label class="form-label" for="phone">Phone *</label>
+            <input class="field" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(817) 555-0000" required />
           </div>
           <div class="form-group">
-            <label class="form-label">Email</label>
-            <input class="field" type="email" placeholder="john@example.com" />
+            <label class="form-label" for="email">Email</label>
+            <input class="field" id="email" name="email" type="email" autocomplete="email" placeholder="john@example.com" />
           </div>
           <div class="form-group">
-            <label class="form-label">Service Needed *</label>
-            <select class="field" required>
+            <label class="form-label" for="serviceNeeded">Service Needed *</label>
+            <select class="field" id="serviceNeeded" name="service" required>
               <option value="" disabled selected>Select a service…</option>
               <option>Patio Covers</option>
               <option>Pergolas</option>
@@ -133,19 +144,18 @@
               <option>Painting &amp; Staining</option>
               <option>Drywall</option>
               <option>Roofing</option>
-              <option>Roof Insurance Claim</option>
               <option>Other</option>
             </select>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Preferred Consultation Date</label>
-              <input class="field" type="date" id="visitDate" />
+              <label class="form-label" for="visitDate">Preferred Consultation Date</label>
+              <input class="field" type="date" id="visitDate" name="consultationDate" />
             </div>
             <div class="form-group">
-              <label class="form-label">Preferred Time</label>
-              <select class="field">
-                <option value="" disabled selected>Any time</option>
+              <label class="form-label" for="preferredTime">Preferred Time</label>
+              <select class="field" id="preferredTime" name="preferredTime">
+                <option value="" selected>Any time</option>
                 <option>Morning (8am – 12pm)</option>
                 <option>Afternoon (12pm – 5pm)</option>
                 <option>Evening (5pm – 7pm)</option>
@@ -153,17 +163,20 @@
             </div>
           </div>
           <div class="form-group">
-            <label class="form-label">Project Description</label>
-            <textarea class="field" rows="4" placeholder="Tell us about your project — what you're envisioning, timeline, budget, etc."></textarea>
+            <label class="form-label" for="projectDesc">Project Description</label>
+            <textarea class="field" id="projectDesc" name="description" rows="4" placeholder="Tell us about your project — what you're envisioning, timeline, budget, etc."></textarea>
           </div>
+          <p class="consent-note">
+            By submitting this request, you agree that JBD Improvements LLC may contact you by phone, email, or text message at the number provided regarding your estimate inquiry. Message and data rates may apply; reply <strong>STOP</strong> to opt out. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>. Protected by reCAPTCHA — Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply.
+          </p>
           <button type="submit" class="btn-amber" style="width:100%;justify-content:center;padding:15px;">
             Send Message
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
           </button>
           <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px;">We'll respond within 1 business day. No spam, ever.</p>
-          <p id="formError" style="display:none;font-size:13px;color:#c0392b;text-align:center;margin-top:10px;"></p>
+          <p id="formError" role="alert" aria-live="assertive" style="display:none;font-size:13px;color:#c0392b;text-align:center;margin-top:10px;"></p>
         </form>
-        <div id="successMsg" style="display:none;text-align:center;padding:32px 0;">
+        <div id="successMsg" role="status" aria-live="polite" style="display:none;text-align:center;padding:32px 0;">
           <div style="width:52px;height:52px;border-radius:50%;background:var(--teal-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
             <svg width="24" height="24" fill="none" stroke="var(--teal)" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
           </div>
@@ -174,6 +187,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <div id="footer-placeholder"></div>
 <script src="components.js"></script>
@@ -188,9 +202,23 @@
   initPageAnimations();
   initExtras();
 
-  // Set min date to today
-  const today = new Date().toISOString().split('T')[0];
+  // Set min date to today (using visitor's local timezone, not UTC)
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   document.getElementById('visitDate').min = today;
+
+  // Pre-select service from ?service=... query parameter
+  (function () {
+    const requested = new URLSearchParams(window.location.search).get('service');
+    if (!requested) return;
+    const sel = document.getElementById('serviceNeeded');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].text.trim().toLowerCase() === requested.trim().toLowerCase()) {
+        sel.selectedIndex = i;
+        break;
+      }
+    }
+  })();
 
   const API_ENDPOINT = "https://2154elao6e.execute-api.us-east-2.amazonaws.com/leads";
   const RECAPTCHA_SITE_KEY = "6Ldp4qIsAAAAACda27IZ8MqFogNPb8VJjAkSZ90Q";
@@ -215,14 +243,14 @@
 
     // Collect form values
     const payload = {
-      firstName:        form.querySelector('input[placeholder="John"]').value.trim(),
-      lastName:         form.querySelector('input[placeholder="Smith"]').value.trim(),
-      phone:            form.querySelector('input[type="tel"]').value.trim(),
-      email:            form.querySelector('input[type="email"]').value.trim(),
-      service:          form.querySelectorAll('select')[0].value,
-      consultationDate: form.querySelector('input[type="date"]').value,
-      preferredTime:    form.querySelectorAll('select')[1].value,
-      description:      form.querySelector('textarea').value.trim(),
+      firstName:        document.getElementById('firstName').value.trim(),
+      lastName:         document.getElementById('lastName').value.trim(),
+      phone:            document.getElementById('phone').value.trim(),
+      email:            document.getElementById('email').value.trim(),
+      service:          document.getElementById('serviceNeeded').value,
+      consultationDate: document.getElementById('visitDate').value,
+      preferredTime:    document.getElementById('preferredTime').value,
+      description:      document.getElementById('projectDesc').value.trim(),
       recaptchaToken,
     };
 

@@ -233,8 +233,6 @@ function initTestimonials() {
   const reviews = [
     { name: 'Ashley Jay', loc: 'DFW, TX', text: 'Great to work with and his team did an incredible job!', avatar: 'Reviews/AshleyJay.jpg', verified: true },
     { name: 'Kathleen Russell', loc: 'DFW, TX', text: 'Wonderful job on our pergola! Courteous, professional and fair pricing. Thanks for a great job on our project!', avatar: 'Reviews/KathleenRussell.jpg', verified: true },
-    { name: 'Michael R.', loc: 'Fort Worth, TX', text: 'JBD built us a complete outdoor kitchen and patio cover. The craftsmanship is incredible — everything is solid and exactly what we envisioned. Highly recommend!', avatar: 'https://i.pravatar.cc/80?img=11' },
-    { name: 'Carlos M.', loc: 'Grapevine, TX', text: 'The stamped concrete they laid in our backyard looks absolutely stunning. Great price, great work, done ahead of schedule. Will definitely use them again.', avatar: 'https://i.pravatar.cc/80?img=68' },
   ];
 
   el.innerHTML = `
@@ -246,16 +244,16 @@ function initTestimonials() {
           <h2 class="section-title" style="text-align:center;">Customer Reviews</h2>
         </div>
         <div style="max-width:720px;margin:0 auto;overflow:hidden;">
-          <div class="testimonial-track" id="ttrack">
+          <div class="testimonial-track" id="ttrack" aria-live="polite">
             ${reviews.map(r => `
               <div class="testimonial-card">
                 <div class="testimonial-inner">
                   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-                    <div class="testimonial-stars">
-                      ${Array(5).fill('<svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>').join('')}
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                      ${Array(5).fill('<svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>').join('')}
                     </div>
-                    ${r.verified ? `<span style="display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1877F2;background:#EEF3FF;border:1px solid #C5D5F5;padding:4px 10px;border-radius:100px;">
-                      <svg width="11" height="11" fill="#1877F2" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                    ${r.verified ? `<span style="display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1259C3;background:#EEF3FF;border:1px solid #C5D5F5;padding:4px 10px;border-radius:100px;">
+                      <svg width="11" height="11" fill="#1259C3" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
                       Facebook Review</span>` : ''}
                   </div>
                   <p class="testimonial-quote">${r.text}</p>
@@ -270,14 +268,14 @@ function initTestimonials() {
               </div>`).join('')}
           </div>
           <div class="testimonial-dots">
-            ${reviews.map((_, i) => `<button class="testimonial-dot${i===0?' active':''}" data-i="${i}" aria-label="Review ${i+1}"></button>`).join('')}
+            ${reviews.map((_, i) => `<button type="button" class="testimonial-dot${i===0?' active':''}" data-i="${i}" aria-label="Show review ${i+1}"></button>`).join('')}
           </div>
           <div class="testimonial-nav">
-            <button class="testimonial-nav-btn" id="tprev" aria-label="Previous">
-              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <button type="button" class="testimonial-nav-btn" id="tprev" aria-label="Previous review">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </button>
-            <button class="testimonial-nav-btn" id="tnext" aria-label="Next">
-              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            <button type="button" class="testimonial-nav-btn" id="tnext" aria-label="Next review">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>
         </div>
@@ -286,6 +284,7 @@ function initTestimonials() {
 
   const track = document.getElementById('ttrack');
   const dots = document.querySelectorAll('.testimonial-dot');
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = 0, timer;
 
   function goTo(i) {
@@ -293,7 +292,7 @@ function initTestimonials() {
     track.style.transform = `translateX(-${cur * 100}%)`;
     dots.forEach((d, j) => d.classList.toggle('active', j === cur));
   }
-  function autoplay() { timer = setInterval(() => goTo(cur + 1), 5000); }
+  function autoplay() { if (!prefersReducedMotion) timer = setInterval(() => goTo(cur + 1), 5000); }
   function stopAuto() { clearInterval(timer); }
 
   document.getElementById('tprev').addEventListener('click', () => { stopAuto(); goTo(cur - 1); autoplay(); });

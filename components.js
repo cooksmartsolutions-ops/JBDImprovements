@@ -11,37 +11,38 @@ function renderNav(activePage) {
   ];
 
   const navLinks = links.map(l =>
-    `<a href="${l.href}" class="nav-link${activePage === l.key ? ' active' : ''}">${l.label}</a>`
+    `<a href="${l.href}" class="nav-link${activePage === l.key ? ' active' : ''}"${activePage === l.key ? ' aria-current="page"' : ''}>${l.label}</a>`
   ).join('');
 
   const mobileLinks = links.map(l =>
-    `<a href="${l.href}" class="mobile-link${activePage === l.key ? ' active' : ''}">${l.label}</a>`
+    `<a href="${l.href}" class="mobile-link${activePage === l.key ? ' active' : ''}"${activePage === l.key ? ' aria-current="page"' : ''}>${l.label}</a>`
   ).join('');
 
   document.getElementById('nav-placeholder').innerHTML = `
-    <nav id="navbar">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <nav id="navbar" aria-label="Primary navigation">
       <div class="nav-inner">
         <a href="index.html" class="nav-logo" aria-label="JBD Improvements Home">
-          <img src="brand_assets/JBDLogo.webp" alt="JBD Improvements" />
+          <img src="brand_assets/JBDLogo.webp" alt="JBD Improvements LLC" />
         </a>
         <div class="nav-links">${navLinks}</div>
         <div class="nav-right">
           <div class="nav-social">
             <a href="https://www.facebook.com/profile.php?id=100068583097924" target="_blank" rel="noopener" class="nav-social-btn" aria-label="Facebook">
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
             </a>
             <a href="https://www.instagram.com/jbd_improvements_/" target="_blank" rel="noopener" class="nav-social-btn" aria-label="Instagram">
-              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
             </a>
           </div>
           <a href="tel:+18173576614" class="nav-phone">(817) 357-6614</a>
           <a href="contact.html" class="btn-amber sm">Free Estimate</a>
         </div>
-        <button id="menuBtn" aria-label="Toggle menu">
-          <svg id="iconOpen" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg id="iconOpen" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
-          <svg id="iconClose" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none">
+          <svg id="iconClose" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
           </svg>
         </button>
@@ -55,6 +56,12 @@ function renderNav(activePage) {
       </div>
     </nav>`;
 
+  // Ensure skip-link target exists on every page
+  if (!document.getElementById('main-content')) {
+    const firstTarget = document.querySelector('main, .home-hero, .page-hero, .project-detail-hero, section');
+    if (firstTarget) firstTarget.id = 'main-content';
+  }
+
   // Mobile menu toggle
   const btn = document.getElementById('menuBtn');
   const menu = document.getElementById('mobileMenu');
@@ -65,6 +72,7 @@ function renderNav(activePage) {
   btn.addEventListener('click', () => {
     isOpen = !isOpen;
     menu.classList.toggle('open', isOpen);
+    btn.setAttribute('aria-expanded', String(isOpen));
     open.style.display = isOpen ? 'none' : 'block';
     close.style.display = isOpen ? 'block' : 'none';
   });
@@ -106,6 +114,8 @@ function renderFooter() {
               <a href="about.html" class="footer-link">About Us</a>
               <a href="projects.html" class="footer-link">Our Work</a>
               <a href="contact.html" class="footer-link">Free Estimate</a>
+              <a href="privacy.html" class="footer-link">Privacy Policy</a>
+              <a href="terms.html" class="footer-link">Terms of Service</a>
             </div>
           </div>
           <div class="footer-col">
@@ -118,8 +128,8 @@ function renderFooter() {
           </div>
         </div>
         <div class="footer-bar">
-          <span>© 2026 JBD Improvements LLC. All rights reserved.</span>
-          <span>Site by <a href="https://CookSmartSolutions.com" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none;">Cook Smart Solutions</a></span>
+          <span>© 2026 JBD Improvements LLC. All rights reserved. · <a href="privacy.html" class="footer-legal-link">Privacy Policy</a> · <a href="terms.html" class="footer-legal-link">Terms of Service</a></span>
+          <span>Site by <a href="https://www.cooksmartsolutions.com" target="_blank" rel="noopener" style="color:#63B9CB;text-decoration:underline;">Cook Smart Solutions</a></span>
         </div>
       </div>
     </footer>`;
